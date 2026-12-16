@@ -47,7 +47,7 @@ onUnmounted(() => {
 .keypad {
   display: flex;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 button {

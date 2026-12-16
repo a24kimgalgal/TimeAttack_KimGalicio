@@ -96,7 +96,7 @@ table {
 
 th,
 td {
-  padding: 0.55rem;
+  padding: 0.4rem 0.3rem;
   border: 1px solid #cbd5e1;
 }
 
@@ -129,6 +129,16 @@ th {
 
 table {
   table-layout: fixed;
+}
+
+th:first-child,
+td:first-child {
+  width: 22%;
+}
+
+th:last-child,
+td:last-child {
+  width: 39%;
 }
 
 th,
