@@ -34,11 +34,12 @@ table {
 th,
 td {
   padding: 0.65rem;
-  border: 1px solid #cbd5e1;
-  text-align: center;
+  border: 1px solid #bbbbbb;
+  text-align: left;
 }
 
 th {
-  background: #f1f5f9;
+  background: #eeeeee;
+  font-weight: 700;
 }
 </style>

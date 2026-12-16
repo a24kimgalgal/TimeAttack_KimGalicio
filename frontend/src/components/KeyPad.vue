@@ -46,13 +46,14 @@ onUnmounted(() => {
 <style scoped>
 .keypad {
   display: flex;
-  justify-content: center;
-  gap: 0.5rem;
+  gap: 0.25rem;
 }
 
 button {
   min-width: 3.5rem;
   padding: 0.75rem 1rem;
+  border: 1px solid #777777;
+  background: #eeeeee;
   font-size: 1.1rem;
   font-weight: 700;
   cursor: pointer;

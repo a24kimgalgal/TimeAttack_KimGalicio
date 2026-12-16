@@ -80,13 +80,18 @@ const classificacioOrdenada = computed(() => {
 <style scoped>
 .scoreboard-panel {
   display: grid;
-  gap: 0.75rem;
-  text-align: center;
+  gap: 0.5rem;
+  text-align: left;
 }
 
 h2,
 p {
   margin: 0;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 table {
@@ -97,32 +102,32 @@ table {
 th,
 td {
   padding: 0.4rem 0.3rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #bbbbbb;
+  text-align: left;
 }
 
 th {
-  background: #f1f5f9;
-}
-
-.best-score {
-  color: #166534;
-}
-
-.empty-state {
-  color: #64748b;
-}
-
-.winner {
-  background: #dcfce7;
+  background: #eeeeee;
   font-weight: 700;
 }
 
+.best-score {
+  color: #333333;
+}
+
+.empty-state {
+  color: #555555;
+}
+
+.winner {
+  background: #eeeeee;
+}
+
 .clear-button {
-  justify-self: center;
+  justify-self: start;
   padding: 0.5rem 0.75rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 0.5rem;
-  background: white;
+  border: 1px solid #777777;
+  background: #eeeeee;
   font: inherit;
   cursor: pointer;
 }

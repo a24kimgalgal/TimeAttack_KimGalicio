@@ -136,98 +136,90 @@ function rebreTecla(tecla) {
 .game-view {
   width: 100%;
   min-height: 100vh;
-  display: grid;
-  justify-items: center;
-  align-content: start;
   padding: 1.5rem;
-  background: #f8fafc;
-  color: #0f172a;
+  background: #ffffff;
+  color: #111111;
 }
 
 .page-shell {
-  width: min(100%, 84rem);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .page-header {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 h1 {
   margin: 0;
-  letter-spacing: 0.08em;
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 .dashboard {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .game-card {
   min-width: 0;
   display: grid;
   align-content: start;
-  gap: 1.25rem;
-  padding: 1.5rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 1rem;
-  background: white;
-  box-shadow: 0 1rem 2.5rem rgb(15 23 42 / 8%);
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #cccccc;
 }
 
 .instructions,
 .status {
   margin: 0;
-  text-align: center;
 }
 
 .instructions {
-  line-height: 1.6;
-  color: #475569;
+  line-height: 1.5;
+  color: #444444;
 }
 
 .status {
-  color: #166534;
-  font-weight: 600;
+  color: #333333;
 }
 
 .start-button {
-  justify-self: center;
-  padding: 0.75rem 1.25rem;
-  border: 0;
-  border-radius: 0.5rem;
-  background: #1d4ed8;
-  color: white;
+  justify-self: start;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #777777;
+  background: #eeeeee;
+  color: #111111;
   font: inherit;
-  font-weight: 600;
   cursor: pointer;
 }
 
 .player-entry,
 .game-content {
   display: grid;
-  gap: 1.25rem;
-  text-align: center;
+  gap: 1rem;
 }
 
 .player-entry h2,
 .game-content h2 {
   margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 .player-entry form {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .player-entry input {
   min-width: 0;
   padding: 0.7rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 0.5rem;
+  border: 1px solid #777777;
   font: inherit;
 }
 
@@ -235,35 +227,14 @@ h1 {
   min-width: 0;
   max-height: calc(100vh - 8rem);
   overflow: auto;
-  padding: 1.5rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 1rem;
-  background: white;
-  box-shadow: 0 1rem 2.5rem rgb(15 23 42 / 8%);
+  padding: 1rem;
+  border: 1px solid #cccccc;
   overscroll-behavior: contain;
 }
 
-@media (max-width: 840px) {
-  .dashboard {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .game-card {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 680px) {
-  .game-view {
-    padding: 1rem;
-  }
-
+@media (max-width: 760px) {
   .dashboard {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .game-card {
-    grid-column: auto;
   }
 
   .dashboard :deep(.scoreboard-panel) {
