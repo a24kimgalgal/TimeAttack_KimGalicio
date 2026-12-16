@@ -2,6 +2,16 @@
 
 Socket.IO v4 · URI per defecte: `http://localhost:3000` · sense autenticació (entorn docent).
 
+## Classificació global
+
+La classificació global es manté en memòria mentre el servidor està actiu i és
+compartida per totes les connexions (no per sala).
+
+| Event | Direcció | Payload / dades | Notes |
+|---|---|---|---|
+| `resultat` | Client → servidor | `{ nom: 'Anna', errorTotal: 0.85 }` | Afegeix un resultat i retorna `{ok:true}` via acknowledgement. |
+| `classificacio` | Servidor → clients | `[{ nom: 'Anna', errorTotal: 0.85 }]` | S'emet a tots els clients en connectar-se i cada vegada que s'afegeix un resultat. |
+
 ## Client → servidor
 
 Els esdeveniments de client retornen un *acknowledgement* amb `{ ok: true, ... }` o `{ ok: false, error: '...' }`.

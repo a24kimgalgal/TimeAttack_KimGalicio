@@ -59,6 +59,7 @@ El *smoke test* prova l'entrada de dues persones, l'inici, una pulsació vàlida
 - Abans del final es comparteixen `pressedKeys`, però **no** el temps exacte ni la puntuació.
 - Cada tecla omesa o amb error superior a 3.000ms rep 3.000ms d'error. Guanya el menor error total.
 - Les sales viuen en memòria i desapareixen si no hi ha participants.
+- La classificació global rep els esdeveniments `resultat` i es comparteix amb `classificacio`; també viu només en memòria i es perd en reiniciar el servidor.
 
 ## Fitxers importants
 

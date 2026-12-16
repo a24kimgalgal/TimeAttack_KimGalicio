@@ -2,46 +2,64 @@
 import { onMounted, onUnmounted } from 'vue'
 
 const props = defineProps({
-    targets: { type: Array, required: true },
-    pressedKeys: { type: Array, default: () => [] },
-    disabled: { type: Boolean, default: false }
+  tecles: { type: Array, required: true },
+  bloquejat: { type: Boolean, default: false },
+  premudes: { type: Array, default: () => [] }
 })
 
-const emit = defineEmits(['press'])
+const emit = defineEmits(['premuda'])
 
-function tryPress(key) {
-    if (props.disabled || props.pressedKeys.includes(key)) return
-    emit('press', key)
+function provarPulsacio(tecla) {
+  if (props.bloquejat || props.premudes.includes(tecla)) return
+  emit('premuda', tecla)
 }
 
-function handleKeydown(event) {
-    if (event.repeat) return
+function gestionarTeclat(event) {
+  if (event.repeat) return
 
-    const key = event.key.toUpperCase()
-    const isValid = props.targets.some(t => t.key === key)
-
-    if (isValid) {
-        tryPress(key)
-    }
+  const tecla = event.key.toUpperCase()
+  if (props.tecles.includes(tecla)) provarPulsacio(tecla)
 }
 
 onMounted(() => {
-    window.addEventListener('keydown', handleKeydown)
+  window.addEventListener('keydown', gestionarTeclat)
 })
 
 onUnmounted(() => {
-    window.removeEventListener('keydown', handleKeydown)
+  window.removeEventListener('keydown', gestionarTeclat)
 })
 </script>
 
 <template>
-    <div class="keypad">
-        <button v-for="target in targets" :key="target.key" :disabled="disabled || pressedKeys.includes(target.key)"
-            @click="tryPress(target.key)">
-            {{ target.key }} — {{ target.targetMs / 1000 }} s
-        </button>
-    </div>
+  <div class="keypad">
+    <button
+      v-for="tecla in tecles"
+      :key="tecla"
+      :disabled="bloquejat || premudes.includes(tecla)"
+      @click="provarPulsacio(tecla)"
+    >
+      {{ tecla }}
+    </button>
+  </div>
 </template>
 
 <style scoped>
+.keypad {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+button {
+  min-width: 3.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
 </style>

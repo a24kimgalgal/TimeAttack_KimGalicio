@@ -5,6 +5,9 @@ let startedAt = 0
 
 export const useGameStore = defineStore('game', {
     state: () => ({
+        nomJugador: '',
+        partides: [],
+        classificacio: [],
         playerId: 'local-1',
         nickname: '',
         roomCode: '',
@@ -35,6 +38,31 @@ export const useGameStore = defineStore('game', {
     },
 
     actions: {
+        guardarNom(nom) {
+            this.nomJugador = nom
+        },
+
+        guardarPartida(errorTotal) {
+            this.partides.unshift({
+                id: this.partides.length + 1,
+                nom: this.nomJugador,
+                errorTotal
+            })
+        },
+
+        esborrarPartides() {
+            this.partides = []
+        },
+
+        actualitzarClassificacio(dades) {
+            if (!Array.isArray(dades)) {
+                console.error('La classificació rebuda no és una llista.')
+                return
+            }
+
+            this.classificacio = dades
+        },
+
         joinLocal(nickname, roomCode) {
             this.nickname = nickname
             this.roomCode = roomCode

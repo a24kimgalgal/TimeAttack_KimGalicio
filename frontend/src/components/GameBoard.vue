@@ -1,9 +1,11 @@
 <script setup>
+import { computed } from 'vue'
 import { useGameStore } from '@/stores/game'
 import KeyPad from './KeyPad.vue'
 import RoundResults from './RoundResults.vue'
 
 const store = useGameStore()
+const tecles = computed(() => store.targets.map(target => target.key))
 
 function handlePress(key) {
     store.pressLocal(key)
@@ -21,8 +23,8 @@ function handlePress(key) {
         <p v-else class="status">Joc en curs... Concentra't!</p>
 
         <!-- KeyPad rep les tecles premudes des del jugador actual (store.me) -->
-        <KeyPad :targets="store.targets" :pressed-keys="store.me ? store.me.pressedKeys : []"
-            :disabled="store.phase !== 'playing'" @press="handlePress" />
+        <KeyPad :tecles="tecles" :premudes="store.me ? store.me.pressedKeys : []"
+            :bloquejat="store.phase !== 'playing'" @premuda="handlePress" />
 
         <!-- Resultats personals de la ronda -->
         <RoundResults v-if="store.phase === 'results' && store.me" :targets="store.targets"

@@ -25,6 +25,17 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 npm install
 ```
 
+### Socket.IO
+
+El client es connecta per defecte a `http://localhost:3000`. Per utilitzar un
+servidor en una altra adreça, crea `frontend/.env` amb:
+
+```env
+VITE_SOCKET_URL=http://localhost:3000
+```
+
+Inicia el servidor Socket.IO de la carpeta `backend` amb `docker compose up --build -d`.
+
 ### Compile and Hot-Reload for Development
 
 ```sh

@@ -9,6 +9,7 @@ import {
 const PORT = Number(process.env.PORT || 3000);
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*'; // Només per a desenvolupament docent
 const rooms = new Map();
+const classificacio = [];
 
 const httpServer = createServer((request, response) => {
   response.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -60,6 +61,20 @@ function removeFromRoom(socket) {
 
 io.on('connection', socket => {
   console.log('Connectat:', socket.id);
+  socket.emit('classificacio', classificacio);
+
+  socket.on('resultat', (payload, ack) => {
+    const nom = typeof payload?.nom === 'string' ? payload.nom.trim() : '';
+    const errorTotal = payload?.errorTotal;
+    if (!nom || !Number.isFinite(errorTotal) || errorTotal < 0) {
+      return error(ack, 'El nom o l’error total no són vàlids.');
+    }
+
+    const resultat = { nom, errorTotal };
+    classificacio.push(resultat);
+    answer(ack, { ok: true });
+    io.emit('classificacio', classificacio);
+  });
 
   socket.on('room:join', (payload, ack) => {
     const data = normaliseJoin(payload);

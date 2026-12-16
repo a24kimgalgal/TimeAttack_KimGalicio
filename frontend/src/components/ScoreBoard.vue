@@ -1,45 +1,131 @@
 <script setup>
+import { computed } from 'vue'
 import { useGameStore } from '@/stores/game'
 
 const store = useGameStore()
+
+const millorMarca = computed(() => {
+  if (store.partides.length === 0) return null
+  return Math.min(...store.partides.map(partida => partida.errorTotal))
+})
+
+const classificacioOrdenada = computed(() => {
+  return [...store.classificacio].sort((a, b) => a.errorTotal - b.errorTotal)
+})
 </script>
 
 <template>
-    <div class="scoreboard">
-        <h3>Marcador de la sala</h3>
+  <section class="scoreboard">
+    <h2>Historial de partides</h2>
+    <p v-if="millorMarca !== null" class="best-score">
+      Millor marca: <strong>{{ millorMarca }} s</strong>
+    </p>
+    <p v-else class="empty-state">Encara no has jugat cap partida.</p>
 
-        <ul v-if="store.phase !== 'results'" class="player-list">
-            <li v-for="player in store.players" :key="player.id">
-                <strong>{{ player.nickname }}</strong> —
-                {{ player.pressedKeys.length }} / {{ store.targets.length }} tecles
-            </li>
-        </ul>
+    <table v-if="store.partides.length">
+      <thead>
+        <tr>
+          <th>Partida</th>
+          <th>Jugador</th>
+          <th>Error total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="partida in store.partides" :key="partida.id">
+          <td>{{ partida.id }}</td>
+          <td>{{ partida.nom }}</td>
+          <td>{{ partida.errorTotal }} s</td>
+        </tr>
+      </tbody>
+    </table>
 
-        <div v-else class="ranking">
-            <h4>Rànquing final</h4>
-            <ol>
-                <li v-for="player in store.ranking" :key="player.id">
-                    <strong>{{ player.nickname }}</strong>:
-                    <span v-if="player.totalErrorMs !== null">{{ player.totalErrorMs }} ms error</span>
-                    <span v-else>En curs...</span>
-                </li>
-            </ol>
-        </div>
-    </div>
+    <button
+      v-if="store.partides.length"
+      class="clear-button"
+      type="button"
+      @click="store.esborrarPartides()"
+    >
+      Esborrar historial
+    </button>
+
+    <h2 class="global-heading">Classificació global</h2>
+    <p v-if="classificacioOrdenada.length === 0" class="empty-state">
+      Encara no hi ha resultats. Sigues el primer a jugar!
+    </p>
+    <table v-else>
+      <thead>
+        <tr>
+          <th>Posició</th>
+          <th>Jugador</th>
+          <th>Error total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          v-for="(resultat, index) in classificacioOrdenada"
+          :key="index"
+          :class="{ winner: index === 0 }"
+        >
+          <td>{{ index + 1 }}</td>
+          <td>{{ resultat.nom }}</td>
+          <td>{{ resultat.errorTotal }} s</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 </template>
 
 <style scoped>
 .scoreboard {
-    margin-top: 1.5rem;
-    padding: 1rem;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    min-width: 280px;
+  display: grid;
+  gap: 0.75rem;
+  text-align: center;
 }
 
-.player-list,
-.ranking ol {
-    text-align: left;
-    padding-left: 1.2rem;
+h2,
+p {
+  margin: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.55rem;
+  border: 1px solid #cbd5e1;
+}
+
+th {
+  background: #f1f5f9;
+}
+
+.best-score {
+  color: #166534;
+}
+
+.empty-state {
+  color: #64748b;
+}
+
+.global-heading {
+  margin-top: 0.75rem;
+}
+
+.winner {
+  background: #dcfce7;
+  font-weight: 700;
+}
+
+.clear-button {
+  justify-self: center;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  background: white;
+  font: inherit;
+  cursor: pointer;
 }
 </style>
