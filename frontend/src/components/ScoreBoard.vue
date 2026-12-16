@@ -15,8 +15,8 @@ const classificacioOrdenada = computed(() => {
 </script>
 
 <template>
-  <section class="scoreboard">
-    <h2>Historial de partides</h2>
+  <section class="scoreboard-panel history-panel" aria-labelledby="history-heading">
+    <h2 id="history-heading">Historial de partides</h2>
     <p v-if="millorMarca !== null" class="best-score">
       Millor marca: <strong>{{ millorMarca }} s</strong>
     </p>
@@ -47,8 +47,10 @@ const classificacioOrdenada = computed(() => {
     >
       Esborrar historial
     </button>
+  </section>
 
-    <h2 class="global-heading">Classificació global</h2>
+  <section class="scoreboard-panel ranking-panel" aria-labelledby="ranking-heading">
+    <h2 id="ranking-heading">Classificació global</h2>
     <p v-if="classificacioOrdenada.length === 0" class="empty-state">
       Encara no hi ha resultats. Sigues el primer a jugar!
     </p>
@@ -76,7 +78,7 @@ const classificacioOrdenada = computed(() => {
 </template>
 
 <style scoped>
-.scoreboard {
+.scoreboard-panel {
   display: grid;
   gap: 0.75rem;
   text-align: center;
@@ -110,10 +112,6 @@ th {
   color: #64748b;
 }
 
-.global-heading {
-  margin-top: 0.75rem;
-}
-
 .winner {
   background: #dcfce7;
   font-weight: 700;
@@ -127,5 +125,14 @@ th {
   background: white;
   font: inherit;
   cursor: pointer;
+}
+
+table {
+  table-layout: fixed;
+}
+
+th,
+td {
+  overflow-wrap: anywhere;
 }
 </style>

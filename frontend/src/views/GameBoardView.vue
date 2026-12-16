@@ -85,75 +85,101 @@ function rebreTecla(tecla) {
 
 <template>
   <main class="game-view">
-    <section class="game-card">
-      <h1>TIME ATTACK</h1>
-      <ScoreBoard />
+    <div class="page-shell">
+      <header class="page-header">
+        <h1>TIME ATTACK</h1>
+      </header>
 
-      <div v-if="!store.nomJugador" class="player-entry">
-        <h2>Benvingut a TIME ATTACK!</h2>
-        <form @submit.prevent="entrar">
-          <input v-model="nom" placeholder="Introdueix el teu nom" aria-label="Nom del jugador" />
-          <button class="start-button" type="submit">Entrar al joc</button>
-        </form>
+      <div class="dashboard">
+        <section class="game-card" aria-label="Zona de joc">
+          <div v-if="!store.nomJugador" class="player-entry">
+            <h2>Benvingut a TIME ATTACK!</h2>
+            <form @submit.prevent="entrar">
+              <input v-model="nom" placeholder="Introdueix el teu nom" aria-label="Nom del jugador" />
+              <button class="start-button" type="submit">Entrar al joc</button>
+            </form>
+          </div>
+
+          <div v-else class="game-content">
+            <h2>Hola, {{ store.nomJugador }}!</h2>
+            <p class="instructions">
+              Prem cada tecla quan creguis que ha arribat el seu moment:
+              A als 2 s, S als 4 s, D als 5 s i F als 7 s.
+            </p>
+
+            <button v-if="!jugant" class="start-button" @click="iniciarPartida">
+              {{ resultats.length === tecles.length ? 'Torna a jugar' : 'Inicia la partida' }}
+            </button>
+            <p v-else class="status" role="status">Partida en curs... No hi ha cronòmetre!</p>
+
+            <KeyPad
+              :tecles="tecles"
+              :bloquejat="!jugant"
+              :premudes="premudes"
+              @premuda="rebreTecla"
+            />
+
+            <ResultsTable
+              v-if="!jugant && resultats.length === tecles.length"
+              :resultats="resultats"
+            />
+          </div>
+        </section>
+
+        <ScoreBoard />
       </div>
-
-      <div v-else class="game-content">
-        <h2>Hola, {{ store.nomJugador }}!</h2>
-        <p class="instructions">
-          Prem cada tecla quan creguis que ha arribat el seu moment:
-          A als 2 s, S als 4 s, D als 5 s i F als 7 s.
-        </p>
-
-        <button v-if="!jugant" class="start-button" @click="iniciarPartida">
-          {{ resultats.length === tecles.length ? 'Torna a jugar' : 'Inicia la partida' }}
-        </button>
-        <p v-else class="status" role="status">Partida en curs... No hi ha cronòmetre!</p>
-
-        <KeyPad
-          :tecles="tecles"
-          :bloquejat="!jugant"
-          :premudes="premudes"
-          @premuda="rebreTecla"
-        />
-
-        <ResultsTable
-          v-if="!jugant && resultats.length === tecles.length"
-          :resultats="resultats"
-        />
-      </div>
-    </section>
+    </div>
   </main>
 </template>
 
 <style scoped>
 .game-view {
+  width: 100%;
   min-height: 100vh;
   display: grid;
-  place-items: center;
+  justify-items: center;
+  align-content: start;
   padding: 1.5rem;
   background: #f8fafc;
+  color: #0f172a;
+}
+
+.page-shell {
+  width: min(100%, 84rem);
+}
+
+.page-header {
+  margin-bottom: 1.25rem;
+}
+
+h1 {
+  margin: 0;
+  letter-spacing: 0.08em;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem;
 }
 
 .game-card {
-  width: min(100%, 38rem);
+  min-width: 0;
   display: grid;
+  align-content: start;
   gap: 1.25rem;
-  padding: 2rem;
+  padding: 1.5rem;
   border: 1px solid #e2e8f0;
   border-radius: 1rem;
   background: white;
   box-shadow: 0 1rem 2.5rem rgb(15 23 42 / 8%);
 }
 
-h1,
 .instructions,
 .status {
   margin: 0;
   text-align: center;
-}
-
-h1 {
-  letter-spacing: 0.08em;
 }
 
 .instructions {
@@ -203,5 +229,45 @@ h1 {
   border: 1px solid #cbd5e1;
   border-radius: 0.5rem;
   font: inherit;
+}
+
+.dashboard :deep(.scoreboard-panel) {
+  min-width: 0;
+  max-height: calc(100vh - 8rem);
+  overflow: auto;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 1rem 2.5rem rgb(15 23 42 / 8%);
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 1024px) {
+  .dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .game-view {
+    padding: 1rem;
+  }
+
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game-card {
+    grid-column: auto;
+  }
+
+  .dashboard :deep(.scoreboard-panel) {
+    max-height: none;
+  }
 }
 </style>
